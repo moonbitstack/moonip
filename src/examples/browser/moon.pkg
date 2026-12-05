@@ -6,7 +6,7 @@ import {
 }
 
 options(
-  link: {
-    "js": { "exports": [ "probe", "split", "range", "merge" ], "format": "esm" },
-  },
+  link: { "js": { "format": "esm" } },
 )
+
+pkgtype(kind: "foreign_library")

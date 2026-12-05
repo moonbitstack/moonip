@@ -11,6 +11,7 @@
 /// {"ok":true,"text":"192.0.2.1","family":"v4","bits":32,"binary":"...",
 ///  "exploded":"...","bytes":"01020304","reverse":"...","flags":[...]}
 /// ```
+#export_name("probe")
 pub fn probe(text : String) -> String {
   match read_addr(text) {
     None => "{\"ok\":false,\"error\":" + quote("not an address") + "}"
@@ -49,6 +50,7 @@ pub fn probe(text : String) -> String {
 
 ///|
 /// The block `text` names, cut into blocks `bits` long, as a JSON array of text.
+#export_name("split")
 pub fn split(text : String, bits : Int32) -> String {
   match read_prefix(text) {
     None => error_json("that is not a block")
@@ -76,6 +78,7 @@ pub fn split(text : String, bits : Int32) -> String {
 
 ///|
 /// The fewest blocks holding every address from one to the other.
+#export_name("range")
 pub fn range(first : String, last : String) -> String {
   match (read_addr(first), read_addr(last)) {
     (Some(from), Some(to)) => {
@@ -96,6 +99,7 @@ pub fn range(first : String, last : String) -> String {
 ///|
 /// The fewest blocks holding the same addresses as the ones given, separated by
 /// commas.
+#export_name("merge")
 pub fn merge(text : String) -> String {
   let blocks : Array[@moonip.Prefix] = []
   for piece in text.split(",") {
