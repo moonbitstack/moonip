@@ -53,7 +53,7 @@ pub fn Prefix::hosts(self : Prefix) -> Iter[Addr] {
   if self.plen == limit - 1 {
     let ends = [block.net, last_addr(block)]
     let mut i = 0
-    return Iter::new(fn() {
+    return Iter::Iter(fn() {
       if i < 2 {
         i = i + 1
         Some(ends[i - 1])
@@ -68,7 +68,7 @@ pub fn Prefix::hosts(self : Prefix) -> Iter[Addr] {
     last_addr(block)
   }
   let mut cur = block.net.next()
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     match cur {
       None => None
       Some(addr) => {
@@ -107,7 +107,7 @@ pub fn Prefix::subnets(
   let (step_hi, step_lo) = power_of_two(limit - bits)
   let stop = last_addr(block)
   let mut cur = Some(block.net)
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     match cur {
       None => None
       Some(start) => {
