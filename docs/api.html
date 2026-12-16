@@ -93,6 +93,12 @@
 <p class="item-doc">Every group written out in full, four hexadecimal digits each, with nothing compressed. Handy for anything that compares text rather than reads it: two addresses are equal exactly when their exploded forms are.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::hash(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i></pre>
 </div>
 <div class="item">
@@ -151,6 +157,12 @@
 <p class="item-doc">Whether this is an IPv6 address. An IPv4-mapped address such as <code>::ffff:192.0.2.1</code> is IPv6 here; <code>unmap</code> is how it becomes IPv4.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::mapped(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Self</i></pre>
 <p class="item-doc">The IPv4-mapped IPv6 form of an IPv4 address; a real IPv6 address comes back unchanged.</p>
 </div>
@@ -160,18 +172,6 @@
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::not_equal(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::op_ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::op_gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::op_le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::op_lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::output(<i class="ty">Self</i>, &amp;<i class="ty">Logger</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
@@ -260,6 +260,12 @@
 <p class="item-doc">The parts of this block that the other one does not cover, largest first.  The other block only has to share the family; a block that merely touches this one at the edge leaves it whole, one that covers it leaves nothing, and one that sits over part of it leaves the surround. So the answer is always the exact difference, whatever the caller passes.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::hash(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i></pre>
 </div>
 <div class="item">
@@ -286,6 +292,12 @@
 <p class="item-doc">Whether this block holds the other one, equal blocks included. The same test as <code>is_subnet_of</code> with the two sides the other way round, for callers who read better that way.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::masked(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Self</i></pre>
 <p class="item-doc">The block itself: the address with every bit below the mask cleared.</p>
 </div>
@@ -303,18 +315,6 @@
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::num_addresses(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">UInt64</i>?</pre>
 <p class="item-doc">How many addresses the block holds, or <code>None</code> when that is more than a <code>UInt64</code> can count: an IPv6 block shorter than <code>/64</code>. An IPv4 block always answers, <code>0.0.0.0/0</code> with 4294967296.</p>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::op_ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::op_gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::op_le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::op_lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::output(<i class="ty">Self</i>, &amp;<i class="ty">Logger</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
@@ -363,10 +363,22 @@
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::equal(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::hash(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::hash_combine(<i class="ty">Self</i>, <i class="ty">Hasher</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::new(<i class="ty">Addr</i>, <i class="ty">Int32</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
@@ -374,18 +386,6 @@
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::not_equal(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::op_ge(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::op_gt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::op_le(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
-</div>
-<div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::op_lt(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::output(<i class="ty">Self</i>, &amp;<i class="ty">Logger</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
