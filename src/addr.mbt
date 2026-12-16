@@ -296,7 +296,7 @@ pub impl Compare for Addr with fn compare(self, other) {
 }
 
 ///|
-pub extend Addr with Compare::{compare, op_lt, op_gt, op_le, op_ge}
+pub extend Addr with Compare::{compare, lt, gt, le, ge}
 
 ///|
 pub impl Debug for Addr with fn to_repr(self) {

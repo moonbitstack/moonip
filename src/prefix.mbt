@@ -318,7 +318,7 @@ pub impl Compare for Prefix with fn compare(self, other) {
 }
 
 ///|
-pub extend Prefix with Compare::{compare, op_lt, op_gt, op_le, op_ge}
+pub extend Prefix with Compare::{compare, lt, gt, le, ge}
 
 ///|
 /// The text form, `address/length`, with the address as it was given.

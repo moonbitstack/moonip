@@ -44,6 +44,8 @@ pub fn Addr::decode(BytesView) -> Self raise Refused
 pub fn Addr::encode(Self) -> Bytes
 pub fn Addr::equal(Self, Self) -> Bool
 pub fn Addr::exploded(Self) -> String
+pub fn Addr::ge(Self, Self) -> Bool
+pub fn Addr::gt(Self, Self) -> Bool
 pub fn Addr::hash(Self) -> Int32
 pub fn Addr::hash_combine(Self, Hasher) -> Unit
 pub fn Addr::is_global(Self) -> Bool
@@ -59,13 +61,11 @@ pub fn Addr::is_unspecified(Self) -> Bool
 pub fn Addr::is_v4(Self) -> Bool
 pub fn Addr::is_v4_mapped(Self) -> Bool
 pub fn Addr::is_v6(Self) -> Bool
+pub fn Addr::le(Self, Self) -> Bool
+pub fn Addr::lt(Self, Self) -> Bool
 pub fn Addr::mapped(Self) -> Self
 pub fn Addr::next(Self) -> Self?
 pub fn Addr::not_equal(Self, Self) -> Bool
-pub fn Addr::op_ge(Self, Self) -> Bool
-pub fn Addr::op_gt(Self, Self) -> Bool
-pub fn Addr::op_le(Self, Self) -> Bool
-pub fn Addr::op_lt(Self, Self) -> Bool
 pub fn Addr::output(Self, &Logger) -> Unit
 pub fn Addr::parse(StringView) -> Self raise Refused
 pub fn Addr::prev(Self) -> Self?
@@ -92,14 +92,14 @@ pub struct AddrPort {
 pub fn AddrPort::addr(Self) -> Addr
 pub fn AddrPort::compare(Self, Self) -> Int32
 pub fn AddrPort::equal(Self, Self) -> Bool
+pub fn AddrPort::ge(Self, Self) -> Bool
+pub fn AddrPort::gt(Self, Self) -> Bool
 pub fn AddrPort::hash(Self) -> Int32
 pub fn AddrPort::hash_combine(Self, Hasher) -> Unit
+pub fn AddrPort::le(Self, Self) -> Bool
+pub fn AddrPort::lt(Self, Self) -> Bool
 pub fn AddrPort::new(Addr, Int32) -> Self raise Refused
 pub fn AddrPort::not_equal(Self, Self) -> Bool
-pub fn AddrPort::op_ge(Self, Self) -> Bool
-pub fn AddrPort::op_gt(Self, Self) -> Bool
-pub fn AddrPort::op_le(Self, Self) -> Bool
-pub fn AddrPort::op_lt(Self, Self) -> Bool
 pub fn AddrPort::output(Self, &Logger) -> Unit
 pub fn AddrPort::parse(StringView) -> Self raise Refused
 pub fn AddrPort::port(Self) -> Int32
@@ -123,6 +123,8 @@ pub fn Prefix::compare(Self, Self) -> Int32
 pub fn Prefix::contains(Self, Addr) -> Bool
 pub fn Prefix::equal(Self, Self) -> Bool
 pub fn Prefix::exclude(Self, Self) -> Array[Self] raise Refused
+pub fn Prefix::ge(Self, Self) -> Bool
+pub fn Prefix::gt(Self, Self) -> Bool
 pub fn Prefix::hash(Self) -> Int32
 pub fn Prefix::hash_combine(Self, Hasher) -> Unit
 pub fn Prefix::hostmask(Self) -> Addr
@@ -130,15 +132,13 @@ pub fn Prefix::hosts(Self) -> Iter[Addr]
 pub fn Prefix::is_single_ip(Self) -> Bool
 pub fn Prefix::is_subnet_of(Self, Self) -> Bool
 pub fn Prefix::is_supernet_of(Self, Self) -> Bool
+pub fn Prefix::le(Self, Self) -> Bool
+pub fn Prefix::lt(Self, Self) -> Bool
 pub fn Prefix::masked(Self) -> Self
 pub fn Prefix::netmask(Self) -> Addr
 pub fn Prefix::new(Addr, Int32) -> Self raise Refused
 pub fn Prefix::not_equal(Self, Self) -> Bool
 pub fn Prefix::num_addresses(Self) -> UInt64?
-pub fn Prefix::op_ge(Self, Self) -> Bool
-pub fn Prefix::op_gt(Self, Self) -> Bool
-pub fn Prefix::op_le(Self, Self) -> Bool
-pub fn Prefix::op_lt(Self, Self) -> Bool
 pub fn Prefix::output(Self, &Logger) -> Unit
 pub fn Prefix::overlaps(Self, Self) -> Bool
 pub fn Prefix::parse(StringView, strict? : Bool) -> Self raise Refused

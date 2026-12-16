@@ -81,7 +81,7 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
 
-  differential:
+  conformance:
     permissions:
       contents: read
     runs-on: ubuntu-26.04

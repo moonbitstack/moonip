@@ -168,7 +168,7 @@ pub impl Compare for AddrPort with fn compare(self, other) {
 }
 
 ///|
-pub extend AddrPort with Compare::{compare, op_lt, op_gt, op_le, op_ge}
+pub extend AddrPort with Compare::{compare, lt, gt, le, ge}
 
 ///|
 /// The text form, with an IPv6 address in brackets.

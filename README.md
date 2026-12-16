@@ -132,6 +132,10 @@ Parsing is strict on purpose. These are refused rather than guessed at:
 - a second `%` in a zone, or a zone on an IPv4 address;
 - an unbracketed IPv6 address where a port is expected.
 
+## Conformance
+
+All passes: official RFC 4291 / 5952 / IANA special-purpose registry vectors and bidirectional differential interop against Python `ipaddress` and Go `net/netip` (`scripts/check_interop.py`, enforced in CI `conformance` job).
+
 ## Documents
 
 - [Home](https://moonbitstack.github.io/moonip/)
