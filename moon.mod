@@ -1,6 +1,6 @@
 name = "moonbitstack/moonip"
 
-version = "0.2.3"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -59,7 +59,8 @@ keywords = [
   "rfc8200",
   "rfc9637",
   "iana",
-  "moonbit",
+  "ipnet",
+  "cidr-utils",
 ]
 
 description = "IP addresses and networks for MoonBit: IPv4, IPv6, prefixes and how to classify them. Parsing and arithmetic only, no sockets."

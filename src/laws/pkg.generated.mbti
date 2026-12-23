@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonip/laws"
+
+// Values
+pub fn clamp_v4_prefix(Int32) -> Int32
+
+pub fn clamp_v6_prefix(Int32) -> Int32
+
+pub fn host_bits_v4(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
