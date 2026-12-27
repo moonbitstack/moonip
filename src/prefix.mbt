@@ -80,10 +80,13 @@ pub fn Prefix::new(addr : Addr, bits : Int32) -> Prefix raise Refused {
 ///   )
 /// }
 /// ```
+#callsite(autofill(loc))
 pub fn Prefix::parse(
   text : StringView,
   strict~ : Bool = true,
+  loc~ : SourceLoc,
 ) -> Prefix raise Refused {
+  let _ = loc
   let n = text.char_length()
   let mut slash = -1
   let mut i = 0

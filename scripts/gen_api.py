@@ -45,6 +45,7 @@ TRAIT_METHODS = {
     "to_string",
     "output",
     "to_repr",
+    "to_json",
 }
 
 EXPECTED_TYPES = ("Addr", "Prefix", "AddrPort", "Refused")

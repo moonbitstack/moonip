@@ -52,14 +52,14 @@
 <p class="lede" style="margin-top:18px">Built from the interface the compiler emits and the doc comments in the sources, so a function that is documented is a function that is here. One package, five groups.</p>
 <div class="filter" style="margin-top:22px">
 <input id="q" type="search" placeholder="filter names" aria-label="Filter the reference by name" autocomplete="off" spellcheck="false">
-<span id="hits">100 entries</span>
+<span id="hits">123 entries</span>
 </div>
 </div></section>
 <section class="row">
 <div class="rail"><span><b>01</b>–<b>05</b></span></div>
 <div class="field">
 <div class="ref-group" id="addr">
-<div class="ref-head"><span class="no">01</span><h2>Address</h2><span class="of">Addr · 42 entries</span></div>
+<div class="ref-head"><span class="no">01</span><h2>Address</h2><span class="of">Addr · 57 entries</span></div>
 <p class="group-desc">One address: IPv4 or IPv6, with the zone a scoped IPv6 address may carry.</p>
 <div class="item">
 <pre class="sig">pub struct Addr</pre>
@@ -68,7 +68,7 @@
   lo : UInt64
   v4 : Bool
   zone : String?</pre>
-<p class="item-doc"><span class="label">also</span> @debug.Debug, Compare, Eq, Hash, Show</p>
+<p class="item-doc"><span class="label">also</span> @debug.Debug, @json.FromJson, @json.ToJson, Compare, Eq, Hash, Show</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::bits(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i></pre>
@@ -80,6 +80,10 @@
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::decode(<i class="ty">BytesView</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
 <p class="item-doc">Read the address back from four (IPv4) or sixteen (IPv6) bytes.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::decode_at(<i class="ty">BytesView</i>, offset? : <i class="ty">Int32</i>, v4? : <i class="ty">Bool</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Decode an address directly from <code>bytes</code> starting at <code>offset</code> without copying.</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::encode(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bytes</i></pre>
@@ -103,6 +107,22 @@
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::hash_combine(<i class="ty">Self</i>, <i class="ty">Hasher</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_benchmarking(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is in a benchmarking range: <code>198.18.0.0/15</code> (RFC 2544) or <code>2001:2::/48</code> (RFC 5180).</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_broadcast(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is the IPv4 limited broadcast address <code>255.255.255.255</code>. IPv6 has no broadcast address, so this is always false for native IPv6.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_cgnat(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is in the carrier-grade NAT shared address space <code>100.64.0.0/10</code> (RFC 6598).</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_documentation(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is in a documentation range: <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code> (RFC 5737), <code>2001:db8::/32</code> (RFC 3849), or <code>3fff::/20</code> (RFC 9637).</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_global(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
@@ -129,6 +149,10 @@
 <p class="item-doc">Whether this is a multicast address: <code>224.0.0.0/4</code> for IPv4, <code>ff00::/8</code> for IPv6.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_nat64(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is a NAT64 IPv6 address: well-known prefix <code>64:ff9b::/96</code> (RFC 6052) or local-use prefix <code>64:ff9b:1::/48</code> (RFC 8215).</p>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_private(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 <p class="item-doc">Whether the address sits in a block the IANA registries mark as not globally reachable: the private-use ranges, loopback, link local, documentation, benchmarking and the rest, with the IPv6 exceptions the registry itself names.</p>
 </div>
@@ -139,6 +163,10 @@
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_site_local(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 <p class="item-doc">Whether this is a deprecated site-local address, <code>fec0::/10</code> (RFC 3879). IPv4 has no such thing, so it is always false there.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_ula(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
+<p class="item-doc">Whether this is an IPv6 Unique Local Address in <code>fc00::/7</code> (RFC 4193).</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::is_unspecified(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
@@ -167,6 +195,10 @@
 <p class="item-doc">The IPv4-mapped IPv6 form of an IPv4 address; a real IPv6 address comes back unchanged.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::multicast_scope(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i>?</pre>
+<p class="item-doc">The RFC 4291 multicast scope nibble (1..15) for multicast addresses, or <code>None</code> for non-multicast addresses.  For IPv4 multicast (<code>224.0.0.0/4</code>), maps <code>224.0.0.0/24</code> to link-local (2), <code>239.0.0.0/8</code> to organization-local (8), and the remainder to global (14).</p>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::next(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Self</i>?</pre>
 <p class="item-doc">The next address, or <code>None</code> at the top of the family.</p>
 </div>
@@ -174,10 +206,18 @@
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::not_equal(<i class="ty">Self</i>, <i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bool</i></pre>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::octets16(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Bytes</i>?</pre>
+<p class="item-doc">Return the 16 network-order bytes of an IPv6 <code>Addr</code>, or <code>None</code> for IPv4.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::octets4(<i class="ty">Self</i>) <i class="op">-&gt;</i> (<i class="ty">Byte</i>, <i class="ty">Byte</i>, <i class="ty">Byte</i>, <i class="ty">Byte</i>)?</pre>
+<p class="item-doc">Return the four octets of an IPv4 <code>Addr</code>, or <code>None</code> for IPv6.</p>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::output(<i class="ty">Self</i>, &amp;<i class="ty">Logger</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
 </div>
 <div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::parse(<i class="ty">StringView</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::parse(<i class="ty">StringView</i>, loc~ : <i class="ty">SourceLoc</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
 <p class="item-doc">Read an address out of its text form: four dotted decimal fields, or the colon form of RFC 4291 with an optional <code>%zone</code>.</p>
 </div>
 <div class="item">
@@ -189,6 +229,10 @@
 <p class="item-doc">The name this address has in the reverse DNS tree: <code>4.3.2.1.in-addr.arpa</code> for IPv4, and the thirty-two nibbles of the address in reverse order under <code>ip6.arpa</code> for IPv6 (RFC 3596).</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::segments8(<i class="ty">Self</i>) <i class="op">-&gt;</i> (<i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>, <i class="ty">UInt16</i>)?</pre>
+<p class="item-doc">Return the eight 16-bit segments of an IPv6 <code>Addr</code>, or <code>None</code> for IPv4.</p>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::sixtofour(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Self</i>?</pre>
 <p class="item-doc">The IPv4 address carried by a 6to4 address, <code>2002::/16</code> (RFC 3056).</p>
 </div>
@@ -197,10 +241,21 @@
 <p class="item-doc">The server and client addresses carried by a Teredo address, <code>2001::/32</code> (RFC 4380). The client is stored inverted (RFC 5991), so the last 32 bits are read as a complement.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::to_json(<i class="ty">Self</i>) <i class="op">-&gt;</i> @json.<i class="ty">Json</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::to_repr(<i class="ty">Self</i>) <i class="op">-&gt;</i> @debug.<i class="ty">Repr</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::to_string(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">String</i></pre>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::to_v4(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Ipv4</i>?</pre>
+<p class="item-doc">Project an <code>Addr</code> to <code>Ipv4</code> if it is IPv4.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::to_v6(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Ipv6</i>?</pre>
+<p class="item-doc">Project an <code>Addr</code> to <code>Ipv6</code> if it is IPv6.</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::unmap(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Self</i></pre>
@@ -219,19 +274,23 @@
 <p class="item-doc">The same address on another zone. A zone only means something to a scoped IPv6 address, so on IPv4 this returns the address unchanged.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::write_into(<i class="ty">Self</i>, <i class="ty">FixedArray</i>[<i class="ty">Byte</i>], offset? : <i class="ty">Int32</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Write the address big-endian directly into <code>buf</code> starting at <code>offset</code> with zero allocation. Writes 4 bytes for IPv4 or 16 bytes for IPv6.</p>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Addr</i>::zone(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">String</i>?</pre>
 <p class="item-doc">The zone (RFC 4007), when the address came with one.</p>
 </div>
 </div>
 <div class="ref-group" id="prefix">
-<div class="ref-head"><span class="no">02</span><h2>Block</h2><span class="of">Prefix · 31 entries</span></div>
+<div class="ref-head"><span class="no">02</span><h2>Block</h2><span class="of">Prefix · 32 entries</span></div>
 <p class="group-desc">An address and a mask length. Keeps the address it was written with.</p>
 <div class="item">
 <pre class="sig">pub struct Prefix</pre>
 <p class="item-doc">A network: an address and the number of leading bits that all addresses in it share, written <code>192.0.2.0/24</code>.  The address is kept as it was given, so <code>192.0.2.5/24</code> stands for &quot;this host on that link&quot; the way an interface does; every question about the block itself works on <code>masked</code>, which is the same prefix with the host bits cleared.</p>
 <pre class="type-body">  net : Addr
   plen : Int32</pre>
-<p class="item-doc"><span class="label">also</span> @debug.Debug, Compare, Eq, Hash, Show</p>
+<p class="item-doc"><span class="label">also</span> @debug.Debug, @json.FromJson, @json.ToJson, Compare, Eq, Hash, Show</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::addr(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Addr</i></pre>
@@ -324,7 +383,7 @@
 <p class="item-doc">Whether two blocks share at least one address. Blocks of different families never do.</p>
 </div>
 <div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::parse(<i class="ty">StringView</i>, strict? : <i class="ty">Bool</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::parse(<i class="ty">StringView</i>, strict? : <i class="ty">Bool</i>, loc~ : <i class="ty">SourceLoc</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
 <p class="item-doc">Read a prefix from <code>address/length</code>.  With <code>strict</code> on, bits set below the mask are refused; with it off they are cleared, which is how a block is usually written by hand.</p>
 </div>
 <div class="item">
@@ -336,6 +395,9 @@
 <p class="item-doc">The block of length <code>bits</code> that contains this one.</p>
 </div>
 <div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::to_json(<i class="ty">Self</i>) <i class="op">-&gt;</i> @json.<i class="ty">Json</i></pre>
+</div>
+<div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">Prefix</i>::to_repr(<i class="ty">Self</i>) <i class="op">-&gt;</i> @debug.<i class="ty">Repr</i></pre>
 </div>
 <div class="item">
@@ -343,14 +405,14 @@
 </div>
 </div>
 <div class="ref-group" id="addrport">
-<div class="ref-head"><span class="no">03</span><h2>Address and port</h2><span class="of">AddrPort · 18 entries</span></div>
+<div class="ref-head"><span class="no">03</span><h2>Address and port</h2><span class="of">AddrPort · 19 entries</span></div>
 <p class="group-desc">One end of a conversation.</p>
 <div class="item">
 <pre class="sig">pub struct AddrPort</pre>
 <p class="item-doc">An address and a port: one end of a TCP or UDP conversation.</p>
 <pre class="type-body">  addr : Addr
   port : Int32</pre>
-<p class="item-doc"><span class="label">also</span> @debug.Debug, Compare, Eq, Hash, Show</p>
+<p class="item-doc"><span class="label">also</span> @debug.Debug, @json.FromJson, @json.ToJson, Compare, Eq, Hash, Show</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::addr(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Addr</i></pre>
@@ -391,12 +453,15 @@
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::output(<i class="ty">Self</i>, &amp;<i class="ty">Logger</i>) <i class="op">-&gt;</i> <i class="ty">Unit</i></pre>
 </div>
 <div class="item">
-<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::parse(<i class="ty">StringView</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::parse(<i class="ty">StringView</i>, loc~ : <i class="ty">SourceLoc</i>) <i class="op">-&gt;</i> <i class="ty">Self</i> raise <i class="ty">Refused</i></pre>
 <p class="item-doc">Read <code>1.2.3.4:80</code> or <code>[::1]:80</code>.  The brackets around an IPv6 address are what tells the last colon from the ones in the address, so an IPv6 address without them is refused rather than guessed at.</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::port(<i class="ty">Self</i>) <i class="op">-&gt;</i> <i class="ty">Int32</i></pre>
 <p class="item-doc">The port half, 0 to 65535.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::to_json(<i class="ty">Self</i>) <i class="op">-&gt;</i> @json.<i class="ty">Json</i></pre>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> <i class="ty">AddrPort</i>::to_repr(<i class="ty">Self</i>) <i class="op">-&gt;</i> @debug.<i class="ty">Repr</i></pre>
@@ -431,11 +496,31 @@
 </div>
 </div>
 <div class="ref-group" id="free">
-<div class="ref-head"><span class="no">05</span><h2>Free functions</h2><span class="of">6 entries</span></div>
+<div class="ref-head"><span class="no">05</span><h2>Free functions</h2><span class="of">12 entries</span></div>
 <p class="group-desc">Block arithmetic that belongs to no one type: a range joined back up, and a set of blocks collapsed.</p>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> collapse(<i class="ty">ArrayView</i>[<i class="ty">Prefix</i>]) <i class="op">-&gt;</i> <i class="ty">Array</i>[<i class="ty">Prefix</i>]</pre>
 <p class="item-doc">The fewest blocks that hold exactly the same addresses as the ones given.  Blocks of different families are collapsed separately and the IPv4 ones come first, so the answer is always exact even though a mix of families has no single ordering.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> collapse_ranges(<i class="ty">ArrayView</i>[<i class="ty">IpRange</i>]) <i class="op">-&gt;</i> <i class="ty">Array</i>[<i class="ty">IpRange</i>]</pre>
+<p class="item-doc">Sort and merge overlapping or adjacent ranges within each family (IPv4 first).</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> embed_v4(<i class="ty">Prefix</i>, <i class="ty">Addr</i>) <i class="op">-&gt;</i> <i class="ty">Addr</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Embed an IPv4 address into an IPv6 NAT64 prefix according to RFC 6052 §2.2.  Supported prefix lengths are <code>/32</code>, <code>/40</code>, <code>/48</code>, <code>/56</code>, <code>/64</code>, and <code>/96</code>. The reserved <code>u</code> octet (bits 64..71) is always zeroed as required.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> eui64(<i class="ty">BytesView</i>) <i class="op">-&gt;</i> <i class="ty">UInt64</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Derive a 64-bit Modified EUI-64 interface identifier from a 6-byte IEEE 802 MAC address per RFC 4291 Appendix A (flips the universal/local bit and inserts <code>0xfffe</code>).</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> eui64_addr(<i class="ty">Prefix</i>, <i class="ty">BytesView</i>) <i class="op">-&gt;</i> <i class="ty">Addr</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Combine an IPv6 <code>/64</code> prefix with a Modified EUI-64 interface identifier derived from a 6-byte MAC address.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">fn</i> extract_v4(<i class="ty">Addr</i>, <i class="ty">Int32</i>) <i class="op">-&gt;</i> <i class="ty">Addr</i> raise <i class="ty">Refused</i></pre>
+<p class="item-doc">Extract an embedded IPv4 address from a NAT64 IPv6 address according to RFC 6052 §2.2 for the given prefix length (<code>/32</code>, <code>/40</code>, <code>/48</code>, <code>/56</code>, <code>/64</code>, or <code>/96</code>).</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">let</i> loopback4 : <i class="ty">Addr</i></pre>
@@ -444,6 +529,10 @@
 <div class="item">
 <pre class="sig">pub <i class="k">let</i> loopback6 : <i class="ty">Addr</i></pre>
 <p class="item-doc">::1, the only loopback address IPv6 has.</p>
+</div>
+<div class="item">
+<pre class="sig">pub <i class="k">let</i> nat64_wkp : <i class="ty">Prefix</i></pre>
+<p class="item-doc">The RFC 6052 Well-Known Prefix <code>64:ff9b::/96</code> for NAT64/DNS64 translation.</p>
 </div>
 <div class="item">
 <pre class="sig">pub <i class="k">fn</i> summarize(<i class="ty">Addr</i>, <i class="ty">Addr</i>) <i class="op">-&gt;</i> <i class="ty">Array</i>[<i class="ty">Prefix</i>] raise <i class="ty">Refused</i></pre>

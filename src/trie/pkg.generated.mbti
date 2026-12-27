@@ -1,0 +1,108 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonip/trie"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonip",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AclRule[Action] {
+  src : @moonip.IpRange?
+  dst : @moonip.IpRange?
+  src_port : PortRange
+  dst_port : PortRange
+  proto : Byte?
+  action : Action
+}
+pub fn[Action] AclRule::new(Action, src? : @moonip.IpRange?, dst? : @moonip.IpRange?, src_port? : PortRange, dst_port? : PortRange, proto? : Byte?) -> Self[Action]
+
+type FrozenIpTable[V]
+pub fn[V] FrozenIpTable::entries(Self[V]) -> Array[(@moonip.Prefix, V)]
+pub fn[V] FrozenIpTable::exact(Self[V], @moonip.Prefix) -> V?
+pub fn[V] FrozenIpTable::is_empty(Self[V]) -> Bool
+pub fn[V] FrozenIpTable::len(Self[V]) -> Int32
+pub fn[V] FrozenIpTable::longer_prefixes(Self[V], @moonip.Prefix) -> Array[(@moonip.Prefix, V)]
+#alias("_[_]")
+pub fn[V] FrozenIpTable::lpm(Self[V], @moonip.Addr) -> (@moonip.Prefix, V)?
+pub fn[V] FrozenIpTable::shorter_prefixes(Self[V], @moonip.Prefix) -> Array[(@moonip.Prefix, V)]
+
+pub struct IpAcl[Action] {
+  rules : Array[AclRule[Action]]
+  default_action : Action
+}
+pub fn[Action] IpAcl::evaluate(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte?) -> Action
+pub fn[Action] IpAcl::evaluate_idx(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte?) -> (Int32, Action)
+pub fn[Action] IpAcl::find_shadowed_rules(Self[Action]) -> Array[(Int32, Int32)]
+pub fn[Action] IpAcl::from_rules(ArrayView[AclRule[Action]], Action) -> Self[Action]
+pub fn[Action] IpAcl::len(Self[Action]) -> Int32
+pub fn[Action] IpAcl::new(Action) -> Self[Action]
+pub fn[Action] IpAcl::push(Self[Action], AclRule[Action]) -> Unit
+
+type IpSet
+pub fn IpSet::complement(Self) -> Self
+#alias("_[_]")
+pub fn IpSet::contains(Self, @moonip.Addr) -> Bool
+pub fn IpSet::contains_prefix(Self, @moonip.Prefix) -> Bool
+pub fn IpSet::diff(Self, Self) -> Self
+pub fn IpSet::equal(Self, Self) -> Bool
+pub fn IpSet::from_prefixes(ArrayView[@moonip.Prefix]) -> Self
+pub fn IpSet::from_ranges(ArrayView[@moonip.IpRange]) -> Self
+pub fn IpSet::insert(Self, @moonip.Prefix) -> Unit
+pub fn IpSet::insert_addr(Self, @moonip.Addr) -> Unit
+pub fn IpSet::insert_range(Self, @moonip.IpRange) -> Unit
+pub fn IpSet::inter(Self, Self) -> Self
+pub fn IpSet::is_empty(Self) -> Bool
+pub fn IpSet::len(Self) -> Int32
+pub fn IpSet::new() -> Self
+pub fn IpSet::not_equal(Self, Self) -> Bool
+pub fn IpSet::prefixes(Self) -> Iter[@moonip.Prefix]
+pub fn IpSet::remove(Self, @moonip.Prefix) -> Unit
+pub fn IpSet::remove_addr(Self, @moonip.Addr) -> Unit
+pub fn IpSet::to_array(Self) -> Array[@moonip.Prefix]
+pub fn IpSet::to_repr(Self) -> @debug.Repr
+pub fn IpSet::union(Self, Self) -> Self
+pub impl BitAnd for IpSet
+pub impl BitOr for IpSet
+pub impl Eq for IpSet
+pub impl Sub for IpSet
+pub impl @debug.Debug for IpSet
+
+type IpTable[V]
+pub fn[V] IpTable::entries(Self[V]) -> Array[(@moonip.Prefix, V)]
+pub fn[V] IpTable::exact(Self[V], @moonip.Prefix) -> V?
+pub fn[V] IpTable::freeze(Self[V]) -> FrozenIpTable[V]
+pub fn[V] IpTable::insert(Self[V], @moonip.Prefix, V) -> V?
+pub fn[V] IpTable::is_empty(Self[V]) -> Bool
+pub fn[V] IpTable::len(Self[V]) -> Int32
+pub fn[V] IpTable::longer_prefixes(Self[V], @moonip.Prefix) -> Array[(@moonip.Prefix, V)]
+#alias("_[_]")
+pub fn[V] IpTable::lpm(Self[V], @moonip.Addr) -> (@moonip.Prefix, V)?
+pub fn[V] IpTable::new() -> Self[V]
+pub fn[V] IpTable::remove(Self[V], @moonip.Prefix) -> V?
+pub fn[V] IpTable::shorter_prefixes(Self[V], @moonip.Prefix) -> Array[(@moonip.Prefix, V)]
+
+pub struct PortRange {
+  start : Int32
+  end : Int32
+}
+pub fn PortRange::any() -> Self
+pub fn PortRange::contains(Self, Int32) -> Bool
+pub fn PortRange::equal(Self, Self) -> Bool
+pub fn PortRange::is_subset_of(Self, Self) -> Bool
+pub fn PortRange::new(Int32, Int32) -> Self raise @moonip.Refused
+pub fn PortRange::not_equal(Self, Self) -> Bool
+pub fn PortRange::output(Self, &Logger) -> Unit
+pub fn PortRange::overlaps(Self, Self) -> Bool
+pub fn PortRange::single(Int32) -> Self raise @moonip.Refused
+pub fn PortRange::to_string(Self) -> String
+pub impl Eq for PortRange
+pub impl Show for PortRange
+
+// Type aliases
+
+// Traits

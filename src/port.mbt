@@ -33,7 +33,12 @@ pub fn AddrPort::new(addr : Addr, port : Int32) -> AddrPort raise Refused {
 /// The brackets around an IPv6 address are what tells the last colon from the ones
 /// in the address, so an IPv6 address without them is refused rather than guessed
 /// at.
-pub fn AddrPort::parse(text : StringView) -> AddrPort raise Refused {
+#callsite(autofill(loc))
+pub fn AddrPort::parse(
+  text : StringView,
+  loc~ : SourceLoc,
+) -> AddrPort raise Refused {
+  let _ = loc
   let n = text.char_length()
   if n == 0 {
     raise Refused::Malformed(at=0)

@@ -288,3 +288,92 @@ pub fn Addr::is_global(self : Addr) -> Bool {
     !v6_unreachable(addr.hi, addr.lo)
   }
 }
+
+///|
+/// Whether this is in the carrier-grade NAT shared address space `100.64.0.0/10`
+/// (RFC 6598).
+pub fn Addr::is_cgnat(self : Addr) -> Bool {
+  let addr = routed_as(self)
+  addr.v4 && v4_within(u32_of(addr), 0x6440_0000UL, 10)
+}
+
+///|
+/// Whether this is an IPv6 Unique Local Address in `fc00::/7` (RFC 4193).
+pub fn Addr::is_ula(self : Addr) -> Bool {
+  let addr = routed_as(self)
+  !addr.v4 && v6_within(addr.hi, addr.lo, 0xFC00_0000_0000_0000UL, 0UL, 7)
+}
+
+///|
+/// Whether this is in a documentation range: `192.0.2.0/24`, `198.51.100.0/24`,
+/// `203.0.113.0/24` (RFC 5737), `2001:db8::/32` (RFC 3849), or `3fff::/20`
+/// (RFC 9637).
+pub fn Addr::is_documentation(self : Addr) -> Bool {
+  let addr = routed_as(self)
+  if addr.v4 {
+    let v = u32_of(addr)
+    v4_within(v, 0xC000_0200UL, 24) ||
+    v4_within(v, 0xC633_6400UL, 24) ||
+    v4_within(v, 0xCB00_7100UL, 24)
+  } else {
+    v6_within(addr.hi, addr.lo, 0x2001_0DB8_0000_0000UL, 0UL, 32) ||
+    v6_within(addr.hi, addr.lo, 0x3FFF_0000_0000_0000UL, 0UL, 20)
+  }
+}
+
+///|
+/// Whether this is in a benchmarking range: `198.18.0.0/15` (RFC 2544) or
+/// `2001:2::/48` (RFC 5180).
+pub fn Addr::is_benchmarking(self : Addr) -> Bool {
+  let addr = routed_as(self)
+  if addr.v4 {
+    v4_within(u32_of(addr), 0xC612_0000UL, 15)
+  } else {
+    v6_within(addr.hi, addr.lo, 0x2001_0002_0000_0000UL, 0UL, 48)
+  }
+}
+
+///|
+/// Whether this is the IPv4 limited broadcast address `255.255.255.255`.
+/// IPv6 has no broadcast address, so this is always false for native IPv6.
+pub fn Addr::is_broadcast(self : Addr) -> Bool {
+  let addr = routed_as(self)
+  addr.v4 && u32_of(addr) == 0xFFFF_FFFFUL
+}
+
+///|
+/// Whether this is a NAT64 IPv6 address: well-known prefix `64:ff9b::/96`
+/// (RFC 6052) or local-use prefix `64:ff9b:1::/48` (RFC 8215).
+pub fn Addr::is_nat64(self : Addr) -> Bool {
+  if self.v4 {
+    false
+  } else {
+    v6_within(self.hi, self.lo, 0x0064_FF9B_0000_0000UL, 0UL, 96) ||
+    v6_within(self.hi, self.lo, 0x0064_FF9B_0001_0000UL, 0UL, 48)
+  }
+}
+
+///|
+/// The RFC 4291 multicast scope nibble (1..15) for multicast addresses, or
+/// `None` for non-multicast addresses.
+///
+/// For IPv4 multicast (`224.0.0.0/4`), maps `224.0.0.0/24` to link-local (2),
+/// `239.0.0.0/8` to organization-local (8), and the remainder to global (14).
+pub fn Addr::multicast_scope(self : Addr) -> Int32? {
+  let addr = routed_as(self)
+  if !addr.is_multicast() {
+    return None
+  }
+  if addr.v4 {
+    let v = u32_of(addr)
+    if v4_within(v, 0xE000_0000UL, 24) {
+      Some(2)
+    } else if v4_within(v, 0xEF00_0000UL, 8) {
+      Some(8)
+    } else {
+      Some(14)
+    }
+  } else {
+    Some(((addr.hi >> 48) & 0xFUL).to_int())
+  }
+}

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonip/laws"
 
 // Values
@@ -6,7 +6,17 @@ pub fn clamp_v4_prefix(Int32) -> Int32
 
 pub fn clamp_v6_prefix(Int32) -> Int32
 
+pub fn exclude_disjoint_v4(Int32, Int32, Int32, Int32) -> Int32
+
 pub fn host_bits_v4(Int32) -> Int32
+
+pub fn lpm_len_mono(Int32, Int32) -> Int32
+
+pub fn mask_v4_idempotent(Int32) -> Int32
+
+pub fn nat64_slice_roundtrip(Int32, Int32, Int32) -> Int32
+
+pub fn range_card_pos(Int32, Int32) -> Int32
 
 // Errors
 

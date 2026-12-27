@@ -1,16 +1,29 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonip"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn collapse(ArrayView[Prefix]) -> Array[Prefix]
 
+pub fn collapse_ranges(ArrayView[IpRange]) -> Array[IpRange]
+
+pub fn embed_v4(Prefix, Addr) -> Addr raise Refused
+
+pub fn eui64(BytesView) -> UInt64 raise Refused
+
+pub fn eui64_addr(Prefix, BytesView) -> Addr raise Refused
+
+pub fn extract_v4(Addr, Int32) -> Addr raise Refused
+
 pub let loopback4 : Addr
 
 pub let loopback6 : Addr
+
+pub let nat64_wkp : Prefix
 
 pub fn summarize(Addr, Addr) -> Array[Prefix] raise Refused
 
@@ -41,6 +54,7 @@ pub struct Addr {
 pub fn Addr::bits(Self) -> Int32
 pub fn Addr::compare(Self, Self) -> Int32
 pub fn Addr::decode(BytesView) -> Self raise Refused
+pub fn Addr::decode_at(BytesView, offset? : Int32, v4? : Bool) -> Self raise Refused
 pub fn Addr::encode(Self) -> Bytes
 pub fn Addr::equal(Self, Self) -> Bool
 pub fn Addr::exploded(Self) -> String
@@ -48,15 +62,21 @@ pub fn Addr::ge(Self, Self) -> Bool
 pub fn Addr::gt(Self, Self) -> Bool
 pub fn Addr::hash(Self) -> Int32
 pub fn Addr::hash_combine(Self, Hasher) -> Unit
+pub fn Addr::is_benchmarking(Self) -> Bool
+pub fn Addr::is_broadcast(Self) -> Bool
+pub fn Addr::is_cgnat(Self) -> Bool
+pub fn Addr::is_documentation(Self) -> Bool
 pub fn Addr::is_global(Self) -> Bool
 pub fn Addr::is_interface_local_multicast(Self) -> Bool
 pub fn Addr::is_link_local(Self) -> Bool
 pub fn Addr::is_link_local_multicast(Self) -> Bool
 pub fn Addr::is_loopback(Self) -> Bool
 pub fn Addr::is_multicast(Self) -> Bool
+pub fn Addr::is_nat64(Self) -> Bool
 pub fn Addr::is_private(Self) -> Bool
 pub fn Addr::is_reserved(Self) -> Bool
 pub fn Addr::is_site_local(Self) -> Bool
+pub fn Addr::is_ula(Self) -> Bool
 pub fn Addr::is_unspecified(Self) -> Bool
 pub fn Addr::is_v4(Self) -> Bool
 pub fn Addr::is_v4_mapped(Self) -> Bool
@@ -64,26 +84,37 @@ pub fn Addr::is_v6(Self) -> Bool
 pub fn Addr::le(Self, Self) -> Bool
 pub fn Addr::lt(Self, Self) -> Bool
 pub fn Addr::mapped(Self) -> Self
+pub fn Addr::multicast_scope(Self) -> Int32?
 pub fn Addr::next(Self) -> Self?
 pub fn Addr::not_equal(Self, Self) -> Bool
+pub fn Addr::octets16(Self) -> Bytes?
+pub fn Addr::octets4(Self) -> (Byte, Byte, Byte, Byte)?
 pub fn Addr::output(Self, &Logger) -> Unit
-pub fn Addr::parse(StringView) -> Self raise Refused
+#callsite(autofill(loc))
+pub fn Addr::parse(StringView, loc~ : SourceLoc) -> Self raise Refused
 pub fn Addr::prev(Self) -> Self?
 pub fn Addr::reverse_pointer(Self) -> String
+pub fn Addr::segments8(Self) -> (UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16)?
 pub fn Addr::sixtofour(Self) -> Self?
 pub fn Addr::teredo(Self) -> (Self, Self)?
+pub fn Addr::to_json(Self) -> @json.Json
 pub fn Addr::to_repr(Self) -> @debug.Repr
 pub fn Addr::to_string(Self) -> String
+pub fn Addr::to_v4(Self) -> Ipv4?
+pub fn Addr::to_v6(Self) -> Ipv6?
 pub fn Addr::unmap(Self) -> Self
 pub fn Addr::v4(Byte, Byte, Byte, Byte) -> Self
 pub fn Addr::v6(UInt64, UInt64) -> Self
 pub fn Addr::with_zone(Self, String?) -> Self
+pub fn Addr::write_into(Self, FixedArray[Byte], offset? : Int32) -> Unit raise Refused
 pub fn Addr::zone(Self) -> String?
 pub impl Compare for Addr
 pub impl Eq for Addr
 pub impl Hash for Addr
 pub impl Show for Addr
 pub impl @debug.Debug for Addr
+pub impl @json.FromJson for Addr
+pub impl @json.ToJson for Addr
 
 pub struct AddrPort {
   addr : Addr
@@ -101,8 +132,10 @@ pub fn AddrPort::lt(Self, Self) -> Bool
 pub fn AddrPort::new(Addr, Int32) -> Self raise Refused
 pub fn AddrPort::not_equal(Self, Self) -> Bool
 pub fn AddrPort::output(Self, &Logger) -> Unit
-pub fn AddrPort::parse(StringView) -> Self raise Refused
+#callsite(autofill(loc))
+pub fn AddrPort::parse(StringView, loc~ : SourceLoc) -> Self raise Refused
 pub fn AddrPort::port(Self) -> Int32
+pub fn AddrPort::to_json(Self) -> @json.Json
 pub fn AddrPort::to_repr(Self) -> @debug.Repr
 pub fn AddrPort::to_string(Self) -> String
 pub fn AddrPort::with_port(Self, Int32) -> Self raise Refused
@@ -111,6 +144,124 @@ pub impl Eq for AddrPort
 pub impl Hash for AddrPort
 pub impl Show for AddrPort
 pub impl @debug.Debug for AddrPort
+pub impl @json.FromJson for AddrPort
+pub impl @json.ToJson for AddrPort
+
+pub struct IpRange {
+  first : Addr
+  last : Addr
+}
+pub fn IpRange::compare(Self, Self) -> Int32
+pub fn IpRange::contains(Self, Addr) -> Bool
+pub fn IpRange::contains_range(Self, Self) -> Bool
+pub fn IpRange::equal(Self, Self) -> Bool
+pub fn IpRange::first(Self) -> Addr
+pub fn IpRange::from_prefix(Prefix) -> Self
+pub fn IpRange::ge(Self, Self) -> Bool
+pub fn IpRange::gt(Self, Self) -> Bool
+pub fn IpRange::hash(Self) -> Int32
+pub fn IpRange::hash_combine(Self, Hasher) -> Unit
+pub fn IpRange::is_v4(Self) -> Bool
+pub fn IpRange::is_v6(Self) -> Bool
+pub fn IpRange::iter(Self) -> Iter[Addr]
+pub fn IpRange::last(Self) -> Addr
+pub fn IpRange::le(Self, Self) -> Bool
+pub fn IpRange::lt(Self, Self) -> Bool
+pub fn IpRange::merge(Self, Self) -> Self?
+pub fn IpRange::new(Addr, Addr) -> Self raise Refused
+pub fn IpRange::not_equal(Self, Self) -> Bool
+pub fn IpRange::output(Self, &Logger) -> Unit
+pub fn IpRange::overlaps(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn IpRange::parse(StringView, loc~ : SourceLoc) -> Self raise Refused
+pub fn IpRange::size(Self) -> UInt64?
+pub fn IpRange::to_json(Self) -> @json.Json
+pub fn IpRange::to_prefixes(Self) -> Array[Prefix]
+pub fn IpRange::to_repr(Self) -> @debug.Repr
+pub fn IpRange::to_string(Self) -> String
+pub impl Compare for IpRange
+pub impl Eq for IpRange
+pub impl Hash for IpRange
+pub impl Show for IpRange
+pub impl @debug.Debug for IpRange
+pub impl @json.FromJson for IpRange
+pub impl @json.ToJson for IpRange
+
+pub struct Ipv4 {
+  bits : UInt32
+}
+pub fn Ipv4::compare(Self, Self) -> Int32
+pub fn Ipv4::equal(Self, Self) -> Bool
+pub fn Ipv4::from_addr(Addr) -> Self?
+pub fn Ipv4::ge(Self, Self) -> Bool
+pub fn Ipv4::gt(Self, Self) -> Bool
+pub fn Ipv4::hash(Self) -> Int32
+pub fn Ipv4::hash_combine(Self, Hasher) -> Unit
+pub fn Ipv4::le(Self, Self) -> Bool
+pub fn Ipv4::lnot(Self) -> Self
+pub fn Ipv4::lt(Self, Self) -> Bool
+pub fn Ipv4::new(Byte, Byte, Byte, Byte) -> Self
+pub fn Ipv4::not_equal(Self, Self) -> Bool
+pub fn Ipv4::octets4(Self) -> (Byte, Byte, Byte, Byte)
+pub fn Ipv4::of_u32(UInt32) -> Self
+pub fn Ipv4::output(Self, &Logger) -> Unit
+#callsite(autofill(loc))
+pub fn Ipv4::parse(StringView, loc~ : SourceLoc) -> Self raise Refused
+pub fn Ipv4::to_addr(Self) -> Addr
+pub fn Ipv4::to_json(Self) -> @json.Json
+pub fn Ipv4::to_repr(Self) -> @debug.Repr
+pub fn Ipv4::to_string(Self) -> String
+pub fn Ipv4::to_u32(Self) -> UInt32
+pub impl BitAnd for Ipv4
+pub impl BitOr for Ipv4
+pub impl BitXOr for Ipv4
+pub impl Compare for Ipv4
+pub impl Eq for Ipv4
+pub impl Hash for Ipv4
+pub impl Show for Ipv4
+pub impl @debug.Debug for Ipv4
+pub impl @json.FromJson for Ipv4
+pub impl @json.ToJson for Ipv4
+
+pub struct Ipv6 {
+  hi : UInt64
+  lo : UInt64
+  zone : String?
+}
+pub fn Ipv6::compare(Self, Self) -> Int32
+pub fn Ipv6::equal(Self, Self) -> Bool
+pub fn Ipv6::from_addr(Addr) -> Self?
+pub fn Ipv6::ge(Self, Self) -> Bool
+pub fn Ipv6::gt(Self, Self) -> Bool
+pub fn Ipv6::hash(Self) -> Int32
+pub fn Ipv6::hash_combine(Self, Hasher) -> Unit
+pub fn Ipv6::le(Self, Self) -> Bool
+pub fn Ipv6::lnot(Self) -> Self
+pub fn Ipv6::lt(Self, Self) -> Bool
+pub fn Ipv6::new(UInt64, UInt64, zone? : String?) -> Self
+pub fn Ipv6::not_equal(Self, Self) -> Bool
+pub fn Ipv6::octets16(Self) -> Bytes
+pub fn Ipv6::of_segments(UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16) -> Self
+pub fn Ipv6::output(Self, &Logger) -> Unit
+#callsite(autofill(loc))
+pub fn Ipv6::parse(StringView, loc~ : SourceLoc) -> Self raise Refused
+pub fn Ipv6::segments8(Self) -> (UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16)
+pub fn Ipv6::to_addr(Self) -> Addr
+pub fn Ipv6::to_json(Self) -> @json.Json
+pub fn Ipv6::to_repr(Self) -> @debug.Repr
+pub fn Ipv6::to_string(Self) -> String
+pub fn Ipv6::with_zone(Self, String?) -> Self
+pub fn Ipv6::zone(Self) -> String?
+pub impl BitAnd for Ipv6
+pub impl BitOr for Ipv6
+pub impl BitXOr for Ipv6
+pub impl Compare for Ipv6
+pub impl Eq for Ipv6
+pub impl Hash for Ipv6
+pub impl Show for Ipv6
+pub impl @debug.Debug for Ipv6
+pub impl @json.FromJson for Ipv6
+pub impl @json.ToJson for Ipv6
 
 pub struct Prefix {
   net : Addr
@@ -141,9 +292,11 @@ pub fn Prefix::not_equal(Self, Self) -> Bool
 pub fn Prefix::num_addresses(Self) -> UInt64?
 pub fn Prefix::output(Self, &Logger) -> Unit
 pub fn Prefix::overlaps(Self, Self) -> Bool
-pub fn Prefix::parse(StringView, strict? : Bool) -> Self raise Refused
+#callsite(autofill(loc))
+pub fn Prefix::parse(StringView, strict? : Bool, loc~ : SourceLoc) -> Self raise Refused
 pub fn Prefix::subnets(Self, bits~ : Int32) -> Iter[Self] raise Refused
 pub fn Prefix::supernet(Self, bits~ : Int32) -> Self raise Refused
+pub fn Prefix::to_json(Self) -> @json.Json
 pub fn Prefix::to_repr(Self) -> @debug.Repr
 pub fn Prefix::to_string(Self) -> String
 pub impl Compare for Prefix
@@ -151,6 +304,8 @@ pub impl Eq for Prefix
 pub impl Hash for Prefix
 pub impl Show for Prefix
 pub impl @debug.Debug for Prefix
+pub impl @json.FromJson for Prefix
+pub impl @json.ToJson for Prefix
 
 // Type aliases
 

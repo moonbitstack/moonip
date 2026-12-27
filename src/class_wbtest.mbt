@@ -207,3 +207,35 @@ test "classification: an IPv4-mapped address is judged as the IPv4 one" {
   // The zone does not change what the bits are.
   assert_true(Addr::parse("fe80::1%eth0").is_link_local())
 }
+
+///|
+test "extended iana classification predicates" {
+  assert_true(Addr::parse("100.64.0.1").is_cgnat())
+  assert_false(Addr::parse("100.128.0.1").is_cgnat())
+  assert_true(Addr::parse("fc00::1").is_ula())
+  assert_true(Addr::parse("fdff:ffff::1").is_ula())
+  assert_false(Addr::parse("fe80::1").is_ula())
+  assert_true(Addr::parse("192.0.2.1").is_documentation())
+  assert_true(Addr::parse("198.51.100.5").is_documentation())
+  assert_true(Addr::parse("203.0.113.9").is_documentation())
+  assert_true(Addr::parse("2001:db8::1").is_documentation())
+  assert_true(Addr::parse("3fff::1").is_documentation())
+  assert_true(Addr::parse("3fff:0fff::1").is_documentation())
+  assert_false(Addr::parse("3fff:1000::1").is_documentation())
+  assert_false(Addr::parse("8.8.8.8").is_documentation())
+  assert_true(Addr::parse("198.18.0.1").is_benchmarking())
+  assert_true(Addr::parse("2001:2::1").is_benchmarking())
+  assert_false(Addr::parse("198.20.0.1").is_benchmarking())
+  assert_true(Addr::parse("255.255.255.255").is_broadcast())
+  assert_false(Addr::parse("192.0.2.255").is_broadcast())
+  assert_true(Addr::parse("64:ff9b::192.0.2.1").is_nat64())
+  assert_true(Addr::parse("64:ff9b:1::1").is_nat64())
+  assert_false(Addr::parse("2001:db8::1").is_nat64())
+  assert_eq(Addr::parse("ff01::1").multicast_scope(), Some(1))
+  assert_eq(Addr::parse("ff02::1").multicast_scope(), Some(2))
+  assert_eq(Addr::parse("ff0e::1").multicast_scope(), Some(14))
+  assert_eq(Addr::parse("224.0.0.251").multicast_scope(), Some(2))
+  assert_eq(Addr::parse("239.1.1.1").multicast_scope(), Some(8))
+  assert_eq(Addr::parse("224.0.1.1").multicast_scope(), Some(14))
+  assert_eq(Addr::parse("8.8.8.8").multicast_scope(), None)
+}

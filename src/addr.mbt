@@ -241,6 +241,65 @@ pub fn Addr::bits(self : Addr) -> Int32 {
 }
 
 ///|
+/// Write the address big-endian directly into `buf` starting at `offset` with
+/// zero allocation. Writes 4 bytes for IPv4 or 16 bytes for IPv6.
+pub fn Addr::write_into(
+  self : Addr,
+  buf : FixedArray[Byte],
+  offset~ : Int32 = 0,
+) -> Unit raise Refused {
+  let need = if self.v4 { 4 } else { 16 }
+  if offset < 0 || offset + need > buf.length() {
+    raise Refused::Length(
+      want=need,
+      got=if offset < 0 { 0 } else { buf.length() - offset },
+    )
+  }
+  if self.v4 {
+    buf[offset] = ((self.lo >> 24) & 0xFFUL).to_byte()
+    buf[offset + 1] = ((self.lo >> 16) & 0xFFUL).to_byte()
+    buf[offset + 2] = ((self.lo >> 8) & 0xFFUL).to_byte()
+    buf[offset + 3] = (self.lo & 0xFFUL).to_byte()
+  } else {
+    for i = 0; i < 8; i = i + 1 {
+      buf[offset + i] = ((self.hi >> (56 - i * 8)) & 0xFFUL).to_byte()
+      buf[offset + 8 + i] = ((self.lo >> (56 - i * 8)) & 0xFFUL).to_byte()
+    }
+  }
+}
+
+///|
+/// Decode an address directly from `bytes` starting at `offset` without copying.
+pub fn Addr::decode_at(
+  bytes : BytesView,
+  offset~ : Int32 = 0,
+  v4~ : Bool = true,
+) -> Addr raise Refused {
+  let need = if v4 { 4 } else { 16 }
+  if offset < 0 || offset + need > bytes.length() {
+    raise Refused::Length(
+      want=need,
+      got=if offset < 0 { 0 } else { bytes.length() - offset },
+    )
+  }
+  if v4 {
+    let mut lo = 0UL
+    for i = 0; i < 4; i = i + 1 {
+      lo = (lo << 8) | bytes.at(offset + i).to_uint64()
+    }
+    addr_of_u32(lo)
+  } else {
+    let mut hi = 0UL
+    let mut lo = 0UL
+    for i = 0; i < 8; i = i + 1 {
+      hi = (hi << 8) | bytes.at(offset + i).to_uint64()
+      lo = (lo << 8) | bytes.at(offset + 8 + i).to_uint64()
+    }
+    make_addr(hi, lo, false, None)
+  }
+}
+
+///|
 pub impl Eq for Addr with fn equal(self, other) {
   self.v4 == other.v4 &&
   self.hi == other.hi &&
