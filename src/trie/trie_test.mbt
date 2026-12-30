@@ -102,25 +102,25 @@ test "ipacl evaluation and shadow detection" {
   acl.push(
     @trie.AclRule::new(
       "allow-net",
-      src=Some(@moonip.IpRange::parse("10.0.0.0/8")),
+      src=@moonip.IpRange::parse("10.0.0.0/8"),
       dst_port=@trie.PortRange::new(80, 443),
-      proto=Some(b'\x06'),
+      proto=b'\x06',
     ),
   )
   acl.push(
     @trie.AclRule::new(
       "allow-sub",
-      src=Some(@moonip.IpRange::parse("10.1.0.0/16")),
+      src=@moonip.IpRange::parse("10.1.0.0/16"),
       dst_port=@trie.PortRange::single(443),
-      proto=Some(b'\x06'),
+      proto=b'\x06',
     ),
   )
   acl.push(
     @trie.AclRule::new(
       "allow-udp",
-      src=Some(@moonip.IpRange::parse("10.1.0.0/16")),
+      src=@moonip.IpRange::parse("10.1.0.0/16"),
       dst_port=@trie.PortRange::single(53),
-      proto=Some(b'\x11'),
+      proto=b'\x11',
     ),
   )
   let shadows = acl.find_shadowed_rules()
@@ -130,7 +130,7 @@ test "ipacl evaluation and shadow detection" {
       @moonip.Addr::parse("10.1.2.3"),
       @moonip.Addr::parse("1.1.1.1"),
       dst_port=443,
-      proto=Some(b'\x06'),
+      proto=b'\x06',
     ),
     "allow-net",
   )
@@ -139,7 +139,7 @@ test "ipacl evaluation and shadow detection" {
       @moonip.Addr::parse("192.0.2.1"),
       @moonip.Addr::parse("1.1.1.1"),
       dst_port=443,
-      proto=Some(b'\x06'),
+      proto=b'\x06',
     ),
     "drop",
   )

@@ -238,7 +238,7 @@ pub fn Ipv6::hash_combine(Self, Hasher) -> Unit
 pub fn Ipv6::le(Self, Self) -> Bool
 pub fn Ipv6::lnot(Self) -> Self
 pub fn Ipv6::lt(Self, Self) -> Bool
-pub fn Ipv6::new(UInt64, UInt64, zone? : String?) -> Self
+pub fn Ipv6::new(UInt64, UInt64, zone? : String) -> Self
 pub fn Ipv6::not_equal(Self, Self) -> Bool
 pub fn Ipv6::octets16(Self) -> Bytes
 pub fn Ipv6::of_segments(UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16) -> Self

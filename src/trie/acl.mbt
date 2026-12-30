@@ -82,11 +82,11 @@ pub struct AclRule[Action] {
 ///|
 pub fn[Action] AclRule::new(
   action : Action,
-  src~ : @moonip.IpRange? = None,
-  dst~ : @moonip.IpRange? = None,
+  src? : @moonip.IpRange,
+  dst? : @moonip.IpRange,
   src_port~ : PortRange = PortRange::any(),
   dst_port~ : PortRange = PortRange::any(),
-  proto~ : Byte? = None,
+  proto? : Byte,
 ) -> AclRule[Action] {
   AclRule::{ src, dst, src_port, dst_port, proto, action, }
 }
@@ -196,7 +196,7 @@ pub fn[Action] IpAcl::evaluate_idx(
   dst : @moonip.Addr,
   src_port~ : Int32 = 0,
   dst_port~ : Int32 = 0,
-  proto~ : Byte? = None,
+  proto? : Byte,
 ) -> (Int32, Action) {
   for i = 0; i < self.rules.length(); i = i + 1 {
     let r = self.rules[i]
@@ -215,9 +215,9 @@ pub fn[Action] IpAcl::evaluate(
   dst : @moonip.Addr,
   src_port~ : Int32 = 0,
   dst_port~ : Int32 = 0,
-  proto~ : Byte? = None,
+  proto? : Byte,
 ) -> Action {
-  self.evaluate_idx(src, dst, src_port~, dst_port~, proto~).1
+  self.evaluate_idx(src, dst, src_port~, dst_port~, proto?).1
 }
 
 ///|

@@ -19,7 +19,7 @@ pub struct AclRule[Action] {
   proto : Byte?
   action : Action
 }
-pub fn[Action] AclRule::new(Action, src? : @moonip.IpRange?, dst? : @moonip.IpRange?, src_port? : PortRange, dst_port? : PortRange, proto? : Byte?) -> Self[Action]
+pub fn[Action] AclRule::new(Action, src? : @moonip.IpRange, dst? : @moonip.IpRange, src_port? : PortRange, dst_port? : PortRange, proto? : Byte) -> Self[Action]
 
 type FrozenIpTable[V]
 pub fn[V] FrozenIpTable::entries(Self[V]) -> Array[(@moonip.Prefix, V)]
@@ -35,8 +35,8 @@ pub struct IpAcl[Action] {
   rules : Array[AclRule[Action]]
   default_action : Action
 }
-pub fn[Action] IpAcl::evaluate(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte?) -> Action
-pub fn[Action] IpAcl::evaluate_idx(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte?) -> (Int32, Action)
+pub fn[Action] IpAcl::evaluate(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte) -> Action
+pub fn[Action] IpAcl::evaluate_idx(Self[Action], @moonip.Addr, @moonip.Addr, src_port? : Int32, dst_port? : Int32, proto? : Byte) -> (Int32, Action)
 pub fn[Action] IpAcl::find_shadowed_rules(Self[Action]) -> Array[(Int32, Int32)]
 pub fn[Action] IpAcl::from_rules(ArrayView[AclRule[Action]], Action) -> Self[Action]
 pub fn[Action] IpAcl::len(Self[Action]) -> Int32

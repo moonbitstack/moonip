@@ -173,7 +173,7 @@ pub struct Ipv6 {
 
 ///|
 /// Construct an IPv6 address from its high and low 64-bit words.
-pub fn Ipv6::new(hi : UInt64, lo : UInt64, zone~ : String? = None) -> Ipv6 {
+pub fn Ipv6::new(hi : UInt64, lo : UInt64, zone? : String) -> Ipv6 {
   Ipv6::{ hi, lo, zone, }
 }
 
